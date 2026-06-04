@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartamento El Retiro · Alojamiento Vacacional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --stone: #c4b49a;
+      --bark: #6b4f3a;
+      --soil: #3d2b1f;
+      --cream: #f5efe6;
+      --sage: #8a9e7c;
+      --linen: #ede5d8;
+      --warm-white: #faf7f2;
+      --shadow: rgba(61,43,31,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background: var(--warm-white);
+      color: var(--soil);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(196,180,154,0.3);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--bark);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--soil);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--bark); }
+    .nav-cta {
+      background: var(--bark);
+      color: var(--cream) !important;
+      padding: 0.5rem 1.4rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--soil); color: var(--cream) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #b5a48a 0%, #8a7560 40%, #5c4a36 100%);
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-image-inner {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem;
+      filter: drop-shadow(0 8px 32px rgba(0,0,0,0.3));
+      animation: floatIn 1.2s ease-out both;
+    }
+    .hero-image-badge {
+      position: absolute; bottom: 2rem; left: 2rem;
+      background: rgba(250,247,242,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 4px;
+      padding: 1rem 1.5rem;
+      color: var(--cream);
+    }
+    .hero-image-badge strong { font-family: 'Playfair Display', serif; font-size: 1.4rem; display: block; }
+    .hero-image-badge span { font-size: 0.85rem; opacity: 0.8; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .hero-content {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 4rem 4rem 4rem 5rem;
+      animation: slideUp 1s ease-out 0.3s both;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sage);
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.5rem;
+      width: fit-content;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      line-height: 1.1;
+      color: var(--soil);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { color: var(--bark); font-style: italic; }
+    .hero-desc {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #6b5a4e;
+      max-width: 42ch;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+    .hero-stats {
+      display: flex; gap: 2.5rem;
+      margin-bottom: 3rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--linen);
+      border-bottom: 1px solid var(--linen);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--bark);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9a8577;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-primary {
+      background: var(--bark);
+      color: var(--cream);
+      padding: 1rem 2.5rem;
+      border: none; cursor: pointer;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--soil); transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); }
+    .btn-ghost {
+      color: var(--bark);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: gap 0.3s;
+    }
+    .btn-ghost:hover { gap: 0.9rem; }
+
+    /* ── FEATURES STRIP ── */
+    .features-strip {
+      background: var(--soil);
+      color: var(--cream);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .feature-item {
+      flex: 1; max-width: 220px;
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .feature-item:last-child { border-right: none; }
+    .feature-icon { font-size: 1.6rem; }
+    .feature-text strong { display: block; font-size: 0.9rem; letter-spacing: 0.05em; }
+    .feature-text span { font-size: 0.78rem; opacity: 0.6; }
+
+    /* ── GALLERY ── */
+    .gallery {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: block; margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      color: var(--soil);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 12px;
+    }
+    .gallery-item {
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.5s ease;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .gallery-item:hover .gallery-bg { transform: scale(1.05); }
+    .g1 { background: linear-gradient(135deg, #c4a882, #8a6f52); }
+    .g2 { background: linear-gradient(135deg, #a8b89a, #6e8060); }
+    .g3 { background: linear-gradient(135deg, #d4b896, #a07850); }
+    .g4 { background: linear-gradient(135deg, #b8c4b0, #7a9070); }
+    .g5 { background: linear-gradient(135deg, #c8a87a, #906840); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(61,43,31,0.5) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+      color: white; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    /* ── AMENITIES ── */
+    .amenities {
+      background: var(--linen);
+      padding: 6rem 3rem;
+    }
+    .amenities-inner { max-width: 1100px; margin: 0 auto; }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .amenity-card {
+      background: var(--warm-white);
+      padding: 2rem 1.5rem;
+      border-radius: 4px;
+      text-align: center;
+      border: 1px solid rgba(196,180,154,0.3);
+      transition: all 0.3s;
+    }
+    .amenity-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--shadow);
+      border-color: var(--stone);
+    }
+    .amenity-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .amenity-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--soil);
+      margin-bottom: 0.4rem;
+    }
+    .amenity-desc { font-size: 0.85rem; color: #9a8577; line-height: 1.5; }
+
+    /* ── BOOKING ── */
+    .booking {
+      padding: 6rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .booking-info .section-tag { text-align: left; }
+    .booking-info .section-title { text-align: left; margin-bottom: 1.5rem; }
+    .booking-info p {
+      font-size: 1.05rem; line-height: 1.8; color: #6b5a4e;
+      margin-bottom: 2rem; font-weight: 300;
+    }
+    .price-block {
+      background: var(--linen);
+      padding: 1.5rem;
+      border-left: 3px solid var(--bark);
+      margin-bottom: 2rem;
+    }
+    .price-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--bark);
+    }
+    .price-period { font-size: 0.9rem; color: #9a8577; }
+    .price-note { font-size: 0.8rem; color: #9a8577; margin-top: 0.3rem; }
+    .reviews {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .stars { color: #c4a04a; font-size: 1.1rem; }
+    .review-text { font-size: 0.9rem; color: #9a8577; }
+
+    .booking-form {
+      background: var(--warm-white);
+      border: 1px solid var(--linen);
+      border-radius: 6px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 40px var(--shadow);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--soil);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--linen);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: span 2; }
+    label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9a8577;
+    }
+    input, select {
+      background: var(--linen);
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 0.8rem 1rem;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      color: var(--soil);
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--stone);
+      background: white;
+    }
+    .form-summary {
+      background: var(--linen);
+      border-radius: 3px;
+      padding: 1rem;
+      margin: 1.2rem 0;
+      font-size: 0.9rem;
+    }
+    .form-summary-row {
+      display: flex; justify-content: space-between;
+      padding: 0.3rem 0;
+      color: #6b5a4e;
+    }
+    .form-summary-row.total {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--soil);
+      border-top: 1px solid var(--stone);
+      margin-top: 0.5rem;
+      padding-top: 0.8rem;
+    }
+    .btn-book {
+      width: 100%;
+      background: var(--bark);
+      color: var(--cream);
+      border: none; cursor: pointer;
+      padding: 1.1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      border-radius: 3px;
+      transition: all 0.3s;
+    }
+    .btn-book:hover { background: var(--soil); transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      background: var(--soil);
+      padding: 6rem 3rem;
+      color: var(--cream);
+    }
+    .testimonials .section-title { color: var(--cream); }
+    .testimonials-grid {
+      max-width: 1000px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 2rem;
+    }
+    .testimonial-stars { color: #c4a04a; margin-bottom: 1rem; font-size: 0.9rem; }
+    .testimonial-text {
+      font-style: italic;
+      line-height: 1.7;
+      opacity: 0.85;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--stone);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .author-name { font-size: 0.9rem; font-weight: 500; }
+    .author-date { font-size: 0.75rem; opacity: 0.5; }
+
+    /* ── LOCATION ── */
+    .location {
+      padding: 6rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .location .section-tag, .location .section-title { text-align: left; }
+    .location-desc {
+      font-size: 1.05rem; line-height: 1.8;
+      color: #6b5a4e; margin: 1.5rem 0 2rem;
+      font-weight: 300;
+    }
+    .nearby-list { list-style: none; }
+    .nearby-list li {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--linen);
+      font-size: 0.95rem;
+      color: #6b5a4e;
+    }
+    .nearby-icon { font-size: 1.1rem; width: 24px; text-align: center; }
+    .nearby-km { margin-left: auto; color: var(--stone); font-size: 0.85rem; }
+    .map-placeholder {
+      background: linear-gradient(135deg, #c4b49a 0%, #8a9e7c 50%, #6b7c5e 100%);
+      border-radius: 6px;
+      height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1rem;
+      color: white;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '🗺️';
+      font-size: 4rem;
+    }
+    .map-pin {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+      animation: bounce 2s infinite;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #2a1c12;
+      color: var(--cream);
+      padding: 3rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--stone);
+      margin-bottom: 1rem;
+    }
+    .footer-tagline { opacity: 0.5; font-size: 0.9rem; margin-bottom: 2rem; }
+    .footer-links {
+      display: flex; justify-content: center; gap: 2rem;
+      list-style: none; margin-bottom: 2rem;
+    }
+    .footer-links a {
+      color: rgba(245,239,230,0.6);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--stone); }
+    .footer-copy { opacity: 0.3; font-size: 0.8rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes floatIn {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, -50%); }
+      50% { transform: translate(-50%, -65%); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-image { height: 50vw; min-height: 260px; }
+      .hero-content { padding: 2.5rem 1.5rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: span 1; }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+      .booking { grid-template-columns: 1fr; gap: 2rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .location { grid-template-columns: 1fr; }
+      .features-strip { flex-wrap: wrap; }
+      .feature-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">El Retiro ·</div>
+    <ul class="nav-links">
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#comodidades">Comodidades</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+      <li><a href="#reservar" class="nav-cta">Reservar</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-image">
+      <div class="hero-image-inner">🏡</div>
+      <div class="hero-image-badge">
+        <strong>El Retiro</strong>
+        <span>Apartamento · Naturaleza</span>
+      </div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-tag">Alojamiento Vacacional · Desde 2018</span>
+      <h1 class="hero-title">
+        Un rincón <em>auténtico</em><br>en plena naturaleza
+      </h1>
+      <p class="hero-desc">
+        Desconecta del ritmo urbano y redescubre la calma. Un apartamento con alma rústica, rodeado de naturaleza, donde cada detalle invita a quedarse un poco más.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">2</span>
+          <span class="stat-label">Dormitorios</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Huéspedes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">80</span>
+          <span class="stat-label">m² de espacio</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">★ 4.9</span>
+          <span class="stat-label">Valoración</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#reservar" class="btn-primary">Comprobar disponibilidad</a>
+        <a href="#galeria" class="btn-ghost">Ver galería →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="feature-item">
+      <span class="feature-icon">🌿</span>
+      <div class="feature-text"><strong>Entorno natural</strong><span>Bosque y senderos</span></div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🔑</span>
+      <div class="feature-text"><strong>Check-in flexible</strong><span>Entrada autónoma 24h</span></div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🐾</span>
+      <div class="feature-text"><strong>Acepta mascotas</strong><span>Previa consulta</span></div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">📶</span>
+      <div class="feature-text"><strong>WiFi de alta velocidad</strong><span>Fibra óptica</span></div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon">🏔️</span>
+      <div class="feature-text"><strong>Vistas panorámicas</strong><span>Terraza privada</span></div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="galeria">
+    <div class="section-header">
+      <span class="section-tag">Espacios</span>
+      <h2 class="section-title">Un refugio con carácter</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-bg g1">🛋️</div>
+        <div class="gallery-overlay">Salón principal</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-bg g2">🛏️</div>
+        <div class="gallery-overlay">Dormitorio</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-bg g3">🍽️</div>
+        <div class="gallery-overlay">Cocina</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-bg g4">🌄</div>
+        <div class="gallery-overlay">Terraza</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-bg g5">🛁</div>
+        <div class="gallery-overlay">Baño</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section class="amenities" id="comodidades">
+    <div class="amenities-inner">
+      <div class="section-header">
+        <span class="section-tag">Lo que incluye</span>
+        <h2 class="section-title">Todo lo que necesitas</h2>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity-card">
+          <span class="amenity-icon">🍳</span>
+          <div class="amenity-name">Cocina completa</div>
+          <div class="amenity-desc">Equipada con todo lo necesario para cocinar</div>
+        </div>
+        <div class="amenity-card">
+          <span class="amenity-icon">🔥</span>
+          <div class="amenity-name">Chimenea</div>
+          <div class="amenity-desc">Perfecta para las noches frescas de montaña</div>
+        </div>
+        <div class="amenity-card">
+          <span class="amenity-icon">🌿</span>
+          <div class="amenity-name">Jardín privado</div>
+          <div class="amenity-desc">Zona verde exclusiva para los huéspedes</div>
+        </div>
+        <div class="amenity-card">
+          <span class="amenity-icon">🅿️</span>
+          <div class="amenity-name">Aparcamiento</div>
+          <div class="amenity-desc">Plaza privada incluida sin coste adicional</div>
+        </div>
+        <div class="amenity-card">
+          <span class="amenity-icon">❄️</span>
+          <div class="amenity-name">Aire acondicionado</div>
+          <div class="amenity-desc">Frío y calor para todas las estaciones</div>
+        </div>
+        <div class="amenity-card">
+          <span class="amenity-icon">📺</span>
+          <div class="amenity-name">Smart TV</div>
+          <div class="amenity-desc">Con Netflix y plataformas de streaming</div>
+        </div>
+        <div class="amenity-card">
+          <span class="amenity-icon">🧺</span>
+          <div class="amenity-name">Lavadora</div>
+          <div class="amenity-desc">Ropa de cama y toallas incluidas</div>
+        </div>
+        <div class="amenity-card">
+          <span class="amenity-icon">☕</span>
+          <div class="amenity-name">Cafetera Nespresso</div>
+          <div class="amenity-desc">Con cápsulas de bienvenida incluidas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking" id="reservar">
+    <div class="booking-info">
+      <span class="section-tag">Tarifas</span>
+      <h2 class="section-title">Reserva tu estancia</h2>
+      <p>Estancias mínimas de 2 noches. Posibilidad de larga temporada con descuento especial. Cancelación gratuita hasta 7 días antes.</p>
+      <div class="price-block">
+        <div class="price-main">95€ <span class="price-period">/ noche</span></div>
+        <div class="price-note">Temporada alta: 120€ · Fin de semana: 110€</div>
+      </div>
+      <div class="reviews">
+        <span class="stars">★★★★★</span>
+        <span class="review-text">4.9 · 87 valoraciones verificadas</span>
+      </div>
+    </div>
+    <div class="booking-form">
+      <div class="form-title">Consultar disponibilidad</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Llegada</label>
+          <input type="date" id="llegada" onchange="calcTotal()">
+        </div>
+        <div class="form-group">
+          <label>Salida</label>
+          <input type="date" id="salida" onchange="calcTotal()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Huéspedes</label>
+          <select onchange="calcTotal()">
+            <option>1 huésped</option>
+            <option selected>2 huéspedes</option>
+            <option>3 huéspedes</option>
+            <option>4 huéspedes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mascotas</label>
+          <select>
+            <option>Sin mascotas</option>
+            <option>1 mascota (+10€/noche)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Nombre completo</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group full">
+          <label>Email</label>
+          <input type="email" placeholder="correo@ejemplo.com">
+        </div>
+      </div>
+      <div class="form-summary" id="resumen">
+        <div class="form-summary-row"><span>Selecciona fechas para ver el resumen</span></div>
+      </div>
+      <button class="btn-book" onclick="reservar()">Solicitar reserva</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header">
+      <span class="section-tag" style="color:var(--stone)">Opiniones</span>
+      <h2 class="section-title">Lo que dicen nuestros huéspedes</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Un lugar mágico. El silencio, la chimenea encendida y despertar con vistas al bosque... No puedo pedir más. Volveremos sin duda."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧔</div>
+          <div><div class="author-name">Carlos M.</div><div class="author-date">Marzo 2025</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"El apartamento estaba impecable y la decoración rústica nos encantó. La terraza es una maravilla al atardecer. Muy recomendable."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div><div class="author-name">Laura & Pau</div><div class="author-date">Enero 2025</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Fuimos con los niños y fue perfecto. El entorno natural, la seguridad del jardín y la comodidad del apartamento lo hacen ideal para familias."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨‍👩‍👧</div>
+          <div><div class="author-name">Familia García</div><div class="author-date">Agosto 2024</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location" id="ubicacion">
+    <div>
+      <span class="section-tag">Dónde estamos</span>
+      <h2 class="section-title">Naturaleza a tu alcance</h2>
+      <p class="location-desc">
+        Situado en un entorno privilegiado, a tan solo 45 minutos del centro de la ciudad. Rodeado de bosque, senderos y pueblos con encanto que merecen ser explorados.
+      </p>
+      <ul class="nearby-list">
+        <li><span class="nearby-icon">🌲</span> Sendero del Bosque Mayor <span class="nearby-km">500 m</span></li>
+        <li><span class="nearby-icon">🛒</span> Supermercado <span class="nearby-km">2 km</span></li>
+        <li><span class="nearby-icon">🍽️</span> Restaurante El Roble <span class="nearby-km">3 km</span></li>
+        <li><span class="nearby-icon">🏊</span> Piscina municipal <span class="nearby-km">5 km</span></li>
+        <li><span class="nearby-icon">🏙️</span> Centro ciudad <span class="nearby-km">45 km</span></li>
+        <li><span class="nearby-icon">✈️</span> Aeropuerto <span class="nearby-km">60 km</span></li>
+      </ul>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <span style="position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:1.2rem">El Retiro</span>
+      <span style="position:relative;z-index:1;opacity:0.7;font-size:0.8rem">Ver en Google Maps →</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">El Retiro ·</div>
+    <p class="footer-tagline">Apartamento vacacional · Naturaleza y autenticidad</p>
+    <ul class="footer-links">
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#comodidades">Comodidades</a></li>
+      <li><a href="#reservar">Reservar</a></li>
+      <li><a href="mailto:info@elretiro.es">Contacto</a></li>
+      <li><a href="#">Política de privacidad</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 El Retiro · Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    function calcTotal() {
+      const llegada = document.getElementById('llegada').value;
+      const salida = document.getElementById('salida').value;
+      const resumen = document.getElementById('resumen');
+      if (!llegada || !salida) return;
+      const d1 = new Date(llegada), d2 = new Date(salida);
+      const noches = Math.round((d2 - d1) / (1000*60*60*24));
+      if (noches <= 0) { resumen.innerHTML = '<div class="form-summary-row"><span style="color:#c0392b">La fecha de salida debe ser posterior a la llegada</span></div>'; return; }
+      const tarifa = 95;
+      const limpieza = 30;
+      const subtotal = noches * tarifa;
+      const total = subtotal + limpieza;
+      resumen.innerHTML = `
+        <div class="form-summary-row"><span>${noches} noche${noches>1?'s':''} × ${tarifa}€</span><span>${subtotal}€</span></div>
+        <div class="form-summary-row"><span>Limpieza</span><span>${limpieza}€</span></div>
+        <div class="form-summary-row total"><span>Total</span><span>${total}€</span></div>
+      `;
+    }
+    function reservar() {
+      const nombre = document.querySelector('input[type="text"]').value;
+      const email = document.querySelector('input[type="email"]').value;
+      const llegada = document.getElementById('llegada').value;
+      const salida = document.getElementById('salida').value;
+      if (!nombre || !email || !llegada || !salida) {
+        alert('Por favor completa todos los campos antes de solicitar la reserva.');
+        return;
+      }
+      alert(`¡Gracias, ${nombre}! Hemos recibido tu solicitud para ${llegada} → ${salida}. Te contactaremos en menos de 24h en ${email}.`);
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.amenity-card, .testimonial-card, .gallery-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
